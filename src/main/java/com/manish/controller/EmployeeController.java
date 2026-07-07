@@ -5,7 +5,9 @@ import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -46,5 +48,11 @@ public class EmployeeController {
 	public ResponseEntity<Employee> getEmployeeById(@RequestParam Long empId){
 		Employee employeeById = employeeservice.getEmployeeById(empId);
 		return new ResponseEntity<>(employeeById , HttpStatus.OK);
+	}
+	
+	@PutMapping("/{empId}")
+	public ResponseEntity<Employee> updateEmployee(@PathVariable Long empId , @RequestBody Employee employee){
+		Employee updateEmployee = employeeservice.updateEmployee(empId, employee);
+		return new ResponseEntity<>(updateEmployee , HttpStatus.OK);
 	}
 }

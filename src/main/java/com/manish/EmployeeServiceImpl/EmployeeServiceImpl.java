@@ -41,6 +41,22 @@ public class EmployeeServiceImpl implements EmployeeService {
 		return employe;
 	}
 
+	@Override
+	public Employee updateEmployee(Long empld, Employee employee) {
+		Employee existingemployee = employeeRepository.findByEmpId(empld).orElseThrow(() -> new ResourceNotFoundException("id not found with::"));
+		
+		existingemployee.setEmpName(employee.getEmpName());
+		existingemployee.setEmpAge(employee.getEmpAge());
+		existingemployee.setEmpDept(employee.getEmpDept());
+		existingemployee.setEmpSal(employee.getEmpSal());
+		existingemployee.setMobileNumber(employee.getMobileNumber());
+		existingemployee.setCity(employee.getCity());
+		existingemployee.setActiveStatus(employee.getActiveStatus());
+		
+		Employee updated = employeeRepository.save(existingemployee);
+		return updated;
+	}
+
 
 
 	
